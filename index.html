@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Салон красоты «Ирис»: онлайн-запись</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7eff3; --surface:#ffffff; --ink:#34203a; --muted:#6f5a74; --accent:#c2457f; --accent-ink:#ffffff; --soft:#f0dce7; --line:#e2c9d7;
+  --ok:#17653a; --okbg:#e0f4e8; --bad:#a82828; --badbg:#fbe3e3; --wait:#8a5a00; --waitbg:#fff1cf;
+  --serif:'Bellefair',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1220; --surface:#2a1a2e; --ink:#f6e9f0; --muted:#c3aac9; --accent:#e46aa2; --accent-ink:#2a0f1e; --soft:#3a2540; --line:#4d3354;
+    --ok:#7fe0a6; --okbg:#143a26; --bad:#ff9a9a; --badbg:#431c1c; --wait:#ffd37a; --waitbg:#3f3212; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1d1220; --surface:#2a1a2e; --ink:#f6e9f0; --muted:#c3aac9; --accent:#e46aa2; --accent-ink:#2a0f1e; --soft:#3a2540; --line:#4d3354;
+  --ok:#7fe0a6; --okbg:#143a26; --bad:#ff9a9a; --badbg:#431c1c; --wait:#ffd37a; --waitbg:#3f3212; color-scheme:dark;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+[hidden]{display:none !important}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;gap:12px}
+.logo{font-family:var(--serif);font-size:26px;text-decoration:none;color:var(--ink)}
+header nav{display:flex;gap:16px;font-size:14px;font-weight:500}
+header nav a{color:var(--accent);text-decoration:none}
+.hero{padding:48px 0 28px}
+h1{font:400 clamp(40px,12vw,76px)/1 var(--serif);margin:0 0 16px;letter-spacing:-.01em}
+h2{font:400 32px/1.1 var(--serif);margin:0 0 8px}
+h3{margin:0 0 8px;font-size:18px}
+.lead{color:var(--muted);margin:0 0 20px}
+section{padding:32px 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 26px;font:700 16px var(--sans);text-decoration:none;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:8px 16px;min-height:40px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.cats button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px var(--sans);cursor:pointer}
+.cats button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.svc{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.svc:last-child{border-bottom:0}
+.svc input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.svc .n{flex:1}.svc .n small{display:block;color:var(--muted);font-size:13px}
+.svc .p{font-weight:700;white-space:nowrap}
+.total{margin-top:12px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+form.box{background:var(--soft);border-radius:16px;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:14px}
+label .opt{color:var(--muted);font-weight:400}
+input[type=text],input[type=tel],input[type=email],input[type=password],input[type=number],textarea,select{font:400 16px var(--sans);padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:2px}
+.msg{border-radius:12px;padding:14px 16px;font-size:15px}
+.msg.err{background:var(--badbg);color:var(--bad)}
+.msg.good{background:var(--okbg);color:var(--ok)}
+.ticket{display:grid;gap:10px;margin-top:12px}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ticket .row b{font-size:20px;letter-spacing:.04em}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.st-pending{background:var(--waitbg);color:var(--wait)}.st-ok{background:var(--okbg);color:var(--ok)}.st-bad{background:var(--badbg);color:var(--bad)}
+.small{font-size:13px;color:var(--muted)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.toolbar input{flex:1;min-width:160px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chips button{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px var(--sans);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lead-item{display:grid;gap:4px;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;font:400 15px var(--sans);cursor:pointer}
+.lead-item .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kv{display:grid;gap:2px;margin-bottom:10px}.kv span{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn.ok{background:var(--ok);color:var(--surface)}.btn.bad{background:var(--bad);color:var(--surface)}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.hist{font-size:13px;color:var(--muted);margin:4px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Ирис</a>
+  <nav><a href="#services">Услуги</a><a href="#book">Запись</a><a href="#status">Статус</a></nav>
+</div></header>
+
+<div id="site">
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1>Ирис. Салон красоты в центре города</h1>
+    <p class="lead">Выберите услуги, оставьте заявку и узнайте решение онлайн.</p>
+    <a class="btn" href="#book">Записаться</a>
+  </div>
+
+  <section id="services">
+    <h2>Услуги и цены</h2>
+    <p class="lead">Отметьте нужное: выбранные услуги попадут в заявку автоматически.</p>
+    <div class="cats" id="cats" role="group" aria-label="Категории"></div>
+    <div class="list" id="list"></div>
+    <p class="total" id="total">Итого: 0 ₽</p>
+  </section>
+
+  <section id="book">
+    <h2>Запись</h2>
+    <p class="lead">Оставьте контакты, администратор рассмотрит заявку и подтвердит время.</p>
+    <form class="box" id="leadForm" novalidate>
+      <p class="small" id="picked" style="margin:0">Услуги не выбраны</p>
+      <label>Ваше имя<input type="text" id="fName" required maxlength="100" autocomplete="name"></label>
+      <label>Телефон<input type="tel" id="fPhone" required maxlength="30" autocomplete="tel" placeholder="+7"></label>
+      <label>Электронная почта <span class="opt">(необязательно)</span><input type="email" id="fEmail" maxlength="200" autocomplete="email"></label>
+      <label>Комментарий <span class="opt">(необязательно)</span><textarea id="fComment" maxlength="1500" placeholder="Пожелания, удобное время"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Не заполняйте это поле<input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></label></div>
+      <label class="check"><input type="checkbox" id="fConsent"><span>Согласен(на) на обработку персональных данных для рассмотрения заявки. Данные используются только для связи с вами.</span></label>
+      <div class="msg err" id="leadErr" role="alert" hidden></div>
+      <button class="btn" type="submit" id="leadBtn">Отправить заявку</button>
+    </form>
+    <div class="card" id="leadDone" hidden>
+      <div class="msg good" role="status">Ваша заявка успешно отправлена! Ожидайте рассмотрения.</div>
+      <div class="ticket">
+        <div class="row"><span>Номер заявки</span><b id="tNum"></b></div>
+        <div class="row"><span>Код доступа</span><b id="tCode"></b></div>
+      </div>
+      <p class="small">Сохраните номер и код (например, сделайте скриншот). По ним вы узнаете решение. Без кода заявку посмотреть нельзя.</p>
+      <button class="btn small" type="button" id="goStatus">Проверить статус</button>
+      <button class="btn small ghost" type="button" id="again">Отправить ещё одну</button>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>Проверить статус заявки</h2>
+    <p class="lead">Введите номер и код доступа, которые вы получили после отправки.</p>
+    <form class="box" id="statusForm" novalidate>
+      <label>Номер заявки<input type="text" id="sNum" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+      <label>Код доступа<input type="text" id="sCode" maxlength="20" autocomplete="off" autocapitalize="characters"></label>
+      <div class="msg err" id="statusErr" role="alert" hidden></div>
+      <button class="btn" type="submit">Проверить</button>
+    </form>
+    <div class="card" id="statusRes" hidden style="margin-top:14px"></div>
+  </section>
+
+  <section>
+    <h2>Как нас найти</h2>
+    <p>ул. Образцовая, 12, 1 этаж<br>Ежедневно с 10:00 до 21:00</p>
+  </section>
+</main>
+</div>
+
+<div id="owner" hidden>
+<main class="wrap" style="padding-top:24px;padding-bottom:40px">
+  <h2>Панель владельца</h2>
+  <div id="ownerLogin" class="card" hidden>
+    <form id="loginForm" class="box" style="padding:0;background:none" novalidate>
+      <label>Почта<input type="email" id="oEmail" autocomplete="username"></label>
+      <label>Пароль<input type="password" id="oPass" autocomplete="current-password"></label>
+      <div class="msg err" id="oErr" role="alert" hidden></div>
+      <div class="msg good" id="oInfo" role="status" hidden></div>
+      <button class="btn" type="submit" id="oBtn">Войти</button>
+      <button class="btn ghost" type="button" id="oToggle">Создать доступ</button>
+    </form>
+    <p class="small">Первый вход: нажмите «Создать доступ», подтвердите почту по письму, затем войдите. Доступ получит только адрес из списка владельцев.</p>
+  </div>
+  <div id="ownerDash" hidden>
+    <div class="toolbar"><span id="who" class="small" style="align-self:center"></span><button class="btn small ghost" type="button" id="logout">Выйти</button><button class="btn small ghost" type="button" id="reload">Обновить</button></div>
+    <div id="listView">
+      <div class="toolbar"><input type="text" id="q" placeholder="Поиск: номер, имя, телефон, почта, комментарий" aria-label="Поиск"></div>
+      <div class="chips" id="fchips" role="group" aria-label="Фильтр по статусу"></div>
+      <p class="small" id="count"></p>
+      <div id="leads"></div>
+    </div>
+    <div id="detailView" hidden></div>
+  </div>
+</main>
+</div>
+
+<footer><div class="wrap">Салон «Ирис» (демо). Название, адрес и цены вымышлены. <a href="#owner">Вход для владельца</a></div></footer>
+
+<script>
+var SB='https://bvbjhjdrsliyvebmqjjc.supabase.co';
+var KEY='sb_publishable_rssg0ZgPoUSKe9tBK5CT4w_ZfCwEH5N';
+var STATUS={pending:{t:'На рассмотрении',c:'st-pending',i:'⏳'},approved:{t:'Одобрена',c:'st-ok',i:'✓'},rejected:{t:'Отклонена',c:'st-bad',i:'✕'}};
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,kids){var e=document.createElement(tag);if(attrs){for(var k in attrs){if(k==='class')e.className=attrs[k];else if(k==='text')e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}}(kids||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c);});return e;}
+function fmtDate(s){try{return new Date(s).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}catch(e){return s;}}
+function fmtMoney(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽';}
+function badge(st){var s=STATUS[st]||STATUS.pending;return el('span',{class:'badge '+s.c,text:s.i+' '+s.t});}
+
+async function api(path,opt){
+  opt=opt||{};var h={apikey:KEY,'Content-Type':'application/json'};
+  if(opt.token)h.Authorization='Bearer '+opt.token;
+  if(opt.prefer)h.Prefer=opt.prefer;
+  var r=await fetch(SB+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+  var t=await r.text(),d=null;try{d=t?JSON.parse(t):null;}catch(e){}
+  if(!r.ok){var er=new Error((d&&(d.message||d.msg||d.error_description))||('Ошибка '+r.status));er.status=r.status;throw er;}
+  return d;
+}
+function leadError(e){
+  var m=String(e&&e.message||'');
+  if(m.indexOf('too_many_requests')>=0)return 'Слишком много заявок. Попробуйте позже.';
+  if(m.indexOf('invalid_phone')>=0)return 'Проверьте номер телефона.';
+  if(m.indexOf('invalid_name')>=0)return 'Укажите имя (от 2 символов).';
+  if(m.indexOf('invalid_email')>=0)return 'Проверьте адрес почты.';
+  if(/Failed to fetch|NetworkError|Load failed|network|timed out/i.test(m))return 'Нет связи с сервером заявок. Проверьте интернет, отключите блокировщики и повторите. [тех. причина: '+m+']';
+  return 'Не удалось отправить заявку. Повторите позже. [тех. причина: '+m+']';
+}
+
+/* ---------- Services ---------- */
+var DATA={
+ 'Волосы':[['Женская стрижка','мытьё и укладка включены',2500],['Мужская стрижка','',1500],['Окрашивание в один тон','до плеч',5500],['Сложное окрашивание','балаяж, air touch',9000]],
+ 'Ногти':[['Маникюр с покрытием','гель-лак',2200],['Педикюр','классический',2800],['Снятие и уход','',800]],
+ 'Лицо':[['Чистка лица','ультразвуковая',3500],['Уход с массажем','60 минут',4200],['Брови и ресницы','коррекция и окрашивание',1800]]
+};
+var cur=Object.keys(DATA)[0],sel={};
+function drawCats(){var b=$('cats');b.textContent='';Object.keys(DATA).forEach(function(k){var x=el('button',{type:'button',text:k,'aria-pressed':String(k===cur)});x.onclick=function(){cur=k;drawCats();drawList();};b.appendChild(x);});}
+function drawList(){var b=$('list');b.textContent='';DATA[cur].forEach(function(s){var id=cur+':'+s[0];var cb=el('input',{type:'checkbox'});cb.checked=!!sel[id];cb.onchange=function(){if(cb.checked)sel[id]=s;else delete sel[id];upd();};var n=el('span',{class:'n',text:s[0]},[s[1]?el('small',{text:s[1]}):null]);b.appendChild(el('label',{class:'svc'},[cb,n,el('span',{class:'p',text:fmtMoney(s[2])})]));});}
+function selectedText(){var it=Object.keys(sel).map(function(k){return sel[k];});if(!it.length)return '';var t=it.reduce(function(a,s){return a+s[2];},0);return 'Услуги: '+it.map(function(s){return s[0];}).join(', ')+' (итого '+t+' ₽)';}
+function upd(){var it=Object.keys(sel).map(function(k){return sel[k];});var t=it.reduce(function(a,s){return a+s[2];},0);$('total').textContent='Итого: '+fmtMoney(t);$('picked').textContent=it.length?selectedText():'Услуги не выбраны';}
+
+/* ---------- Lead form ---------- */
+var sending=false;
+$('leadForm').addEventListener('submit',async function(e){
+  e.preventDefault();if(sending)return;
+  var err=$('leadErr');err.hidden=true;
+  var name=$('fName').value.trim(),phone=$('fPhone').value.trim(),mail=$('fEmail').value.trim(),com=$('fComment').value.trim();
+  if(name.length<2){err.textContent='Укажите имя (от 2 символов).';err.hidden=false;return;}
+  if(phone.replace(/\D/g,'').length<10){err.textContent='Укажите телефон полностью, например +7 900 000-00-00.';err.hidden=false;return;}
+  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){err.textContent='Проверьте адрес почты или оставьте поле пустым.';err.hidden=false;return;}
+  if(!$('fConsent').checked){err.textContent='Нужно согласие на обработку персональных данных.';err.hidden=false;return;}
+  var st=selectedText();var full=[com,st].filter(Boolean).join('\n');
+  sending=true;$('leadBtn').disabled=true;$('leadBtn').textContent='Отправляем…';
+  try{
+    var r=await api('/rest/v1/rpc/submit_lead',{method:'POST',body:{p_name:name,p_phone:phone,p_email:mail||null,p_comment:full||null,p_website:$('fWebsite').value}});
+    $('tNum').textContent='№'+r.number;$('tCode').textContent=r.code;
+    try{localStorage.setItem('iris_last',JSON.stringify({n:r.number,c:r.code}));}catch(x){}
+    $('leadForm').hidden=true;$('leadDone').hidden=false;$('leadDone').scrollIntoView();
+    $('sNum').value=r.number;$('sCode').value=r.code;
+  }catch(x){err.textContent=leadError(x);err.hidden=false;}
+  finally{sending=false;$('leadBtn').disabled=false;$('leadBtn').textContent='Отправить заявку';}
+});
+$('again').onclick=function(){$('leadForm').reset();$('leadForm').hidden=false;$('leadDone').hidden=true;};
+$('goStatus').onclick=function(){$('status').scrollIntoView();checkStatus();};
+
+/* ---------- Status check ---------- */
+async function checkStatus(){
+  var err=$('statusErr'),res=$('statusRes');err.hidden=true;res.hidden=true;
+  var n=$('sNum').value.replace(/\D/g,''),c=$('sCode').value.trim();
+  if(!n||!c){err.textContent='Введите номер и код доступа.';err.hidden=false;return;}
+  try{
+    var r=await api('/rest/v1/rpc/check_lead_status',{method:'POST',body:{p_number:Number(n),p_code:c}});
+    if(!r){err.textContent='Заявка не найдена. Проверьте номер и код.';err.hidden=false;return;}
+    res.textContent='';
+    var phrase=r.status==='approved'?'Ваша заявка №'+r.number+' одобрена!':r.status==='rejected'?'К сожалению, ваша заявка №'+r.number+' отклонена.':'Заявка №'+r.number+' на рассмотрении. Ожидайте решения.';
+    res.appendChild(el('div',{class:'msg '+(r.status==='approved'?'good':r.status==='rejected'?'err':'')},[phrase]));
+    res.appendChild(el('div',{class:'ticket'},[
+      el('div',{class:'row'},[el('span',{text:'Номер заявки'}),el('b',{text:'№'+r.number})]),
+      el('div',{class:'row'},[el('span',{text:'Дата подачи'}),el('span',{text:fmtDate(r.created_at)})]),
+      el('div',{class:'row'},[el('span',{text:'Статус'}),badge(r.status)])
+    ]));
+    if(r.message)res.appendChild(el('p',{},[el('b',{text:'Ответ салона: '}),r.message]));
+    res.appendChild(el('button',{class:'btn small ghost',type:'button',text:'Обновить'},[]));
+    res.lastChild.onclick=checkStatus;
+    res.hidden=false;
+  }catch(x){err.textContent='Не удалось проверить статус. Повторите позже. [тех. причина: '+(x&&x.message)+']';err.hidden=false;}
+}
+$('statusForm').addEventListener('submit',function(e){e.preventDefault();checkStatus();});
+
+/* ---------- Owner panel ---------- */
+var session=null,signupMode=false,leads=[],filter='all';
+try{session=JSON.parse(sessionStorage.getItem('iris_s')||'null');}catch(e){}
+function saveSession(s){session=s;try{if(s)sessionStorage.setItem('iris_s',JSON.stringify(s));else sessionStorage.removeItem('iris_s');}catch(e){}}
+async function refresh(){var r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});saveSession({access_token:r.access_token,refresh_token:r.refresh_token,email:(r.user&&r.user.email)||session.email});}
+async function authApi(path,opt){
+  opt=opt||{};opt.token=session.access_token;
+  try{return await api(path,opt);}
+  catch(e){if((e.status===401||e.status===403)&&session.refresh_token){try{await refresh();opt.token=session.access_token;return await api(path,opt);}catch(x){saveSession(null);showOwner();throw x;}}throw e;}
+}
+function route(){var h=location.hash;var own=(h==='#owner');$('site').hidden=own;$('owner').hidden=!own;if(own)showOwner();}
+async function showOwner(){
+  var login=$('ownerLogin'),dash=$('ownerDash');
+  if(!session){login.hidden=false;dash.hidden=true;return;}
+  try{
+    var ok=await authApi('/rest/v1/rpc/is_admin',{method:'POST',body:{}});
+    if(!ok){login.hidden=false;dash.hidden=true;var er=$('oErr');er.textContent='У этой почты нет доступа владельца. Попросите добавить её в список владельцев.';er.hidden=false;saveSession(null);return;}
+    login.hidden=true;dash.hidden=false;$('who').textContent=session.email||'';await loadLeads();
+  }catch(e){login.hidden=false;dash.hidden=true;}
+}
+$('oToggle').onclick=function(){signupMode=!signupMode;$('oBtn').textContent=signupMode?'Создать доступ':'Войти';$('oToggle').textContent=signupMode?'У меня уже есть доступ':'Создать доступ';$('oPass').setAttribute('autocomplete',signupMode?'new-password':'current-password');$('oErr').hidden=true;$('oInfo').hidden=true;};
+$('loginForm').addEventListener('submit',async function(e){
+  e.preventDefault();var er=$('oErr'),inf=$('oInfo');er.hidden=true;inf.hidden=true;
+  var mail=$('oEmail').value.trim(),pass=$('oPass').value;
+  if(!mail||pass.length<8){er.textContent='Введите почту и пароль (не короче 8 символов).';er.hidden=false;return;}
+  try{
+    if(signupMode){await api('/auth/v1/signup',{method:'POST',body:{email:mail,password:pass}});inf.textContent='Письмо для подтверждения отправлено. Подтвердите почту и затем войдите.';inf.hidden=false;}
+    else{var r=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:mail,password:pass}});saveSession({access_token:r.access_token,refresh_token:r.refresh_token,email:mail});$('oPass').value='';showOwner();}
+  }catch(x){er.textContent=signupMode?'Не удалось создать доступ: '+x.message:'Не удалось войти. Проверьте почту и пароль, а также подтверждение почты.';er.hidden=false;}
+});
+$('logout').onclick=function(){saveSession(null);leads=[];showOwner();};
+$('reload').onclick=function(){loadLeads();};
+async function loadLeads(){
+  try{leads=await authApi('/rest/v1/leads?select=*&order=created_at.desc&limit=1000');}catch(e){$('count').textContent='Не удалось загрузить заявки.';return;}
+  drawChips();drawLeads();
+}
+function drawChips(){
+  var b=$('fchips');b.textContent='';var counts={all:leads.length,pending:0,approved:0,rejected:0};leads.forEach(function(l){counts[l.status]++;});
+  [['all','Все'],['pending','На рассмотрении'],['approved','Одобрены'],['rejected','Отклонены']].forEach(function(f){var x=el('button',{type:'button',text:f[1]+' ('+counts[f[0]]+')','aria-pressed':String(filter===f[0])});x.onclick=function(){filter=f[0];drawChips();drawLeads();};b.appendChild(x);});
+}
+function drawLeads(){
+  var q=$('q').value.trim().toLowerCase();var box=$('leads');box.textContent='';
+  var rows=leads.filter(function(l){if(filter!=='all'&&l.status!==filter)return false;if(!q)return true;return [String(l.number),l.name,l.phone,l.email||'',l.comment||''].join(' ').toLowerCase().indexOf(q)>=0;});
+  $('count').textContent='Найдено: '+rows.length;
+  rows.forEach(function(l){
+    var it=el('button',{class:'lead-item',type:'button'},[
+      el('div',{class:'top'},[el('b',{text:'№'+l.number+' · '+l.name}),badge(l.status)]),
+      el('span',{text:l.phone}),el('span',{class:'small',text:fmtDate(l.created_at)})]);
+    it.onclick=function(){openLead(l.id);};box.appendChild(it);
+  });
+}
+$('q').addEventListener('input',drawLeads);
+async function openLead(id){
+  var l=leads.filter(function(x){return x.id===id;})[0];if(!l)return;
+  $('listView').hidden=true;var d=$('detailView');d.hidden=false;d.textContent='';
+  var back=el('button',{class:'btn small ghost',type:'button',text:'← К списку'});back.onclick=function(){d.hidden=true;$('listView').hidden=false;drawChips();drawLeads();};
+  var msgBox=el('div',{class:'msg good',role:'status',hidden:'hidden'});
+  function flash(t,bad){msgBox.textContent=t;msgBox.className='msg '+(bad?'err':'good');msgBox.hidden=false;}
+  var stBadge=el('div',{},[badge(l.status)]);
+  function kv(k,v){return el('div',{class:'kv'},[el('span',{text:k}),el('div',{text:v||'не указано'})]);}
+  var reply=el('textarea',{maxlength:'1000',placeholder:'Сообщение клиенту (видно ему при проверке статуса)'});reply.value=l.client_message||'';
+  async function setStatus(s){try{var r=await authApi('/rest/v1/leads?id=eq.'+l.id,{method:'PATCH',body:{status:s,client_message:reply.value.trim()||null},prefer:'return=representation'});if(!r||!r.length)throw new Error('нет доступа');l.status=s;l.client_message=r[0].client_message;stBadge.textContent='';stBadge.appendChild(badge(s));flash('Статус сохранён: '+STATUS[s].t+'.');loadHist();}catch(e){flash('Не удалось сохранить статус.',true);}}
+  var bOk=el('button',{class:'btn ok',type:'button',text:'Одобрить'}),bBad=el('button',{class:'btn bad',type:'button',text:'Отклонить'}),bWait=el('button',{class:'btn ghost',type:'button',text:'На рассмотрение'});
+  bOk.onclick=function(){setStatus('approved');};bBad.onclick=function(){setStatus('rejected');};bWait.onclick=function(){setStatus('pending');};
+  var saveReply=el('button',{class:'btn small ghost',type:'button',text:'Сохранить ответ клиенту'});
+  saveReply.onclick=async function(){try{await authApi('/rest/v1/leads?id=eq.'+l.id,{method:'PATCH',body:{client_message:reply.value.trim()||null}});l.client_message=reply.value.trim()||null;flash('Ответ клиенту сохранён.');}catch(e){flash('Не удалось сохранить ответ.',true);}};
+  var notes=el('div',{}),hist=el('div',{});
+  var noteTa=el('textarea',{maxlength:'2000',placeholder:'Внутренний комментарий (клиент его не видит)'});
+  var addNote=el('button',{class:'btn small',type:'button',text:'Добавить комментарий'});
+  async function loadNotes(){try{var r=await authApi('/rest/v1/lead_notes?lead_id=eq.'+l.id+'&order=created_at.desc');notes.textContent='';r.forEach(function(n){notes.appendChild(el('div',{class:'note'},[el('div',{text:n.note}),el('div',{class:'hist',text:fmtDate(n.created_at)})]));});if(!r.length)notes.appendChild(el('p',{class:'small',text:'Комментариев пока нет.'}));}catch(e){notes.textContent='Не удалось загрузить комментарии.';}}
+  async function loadHist(){try{var r=await authApi('/rest/v1/lead_history?lead_id=eq.'+l.id+'&order=changed_at.desc');hist.textContent='';r.forEach(function(h){hist.appendChild(el('div',{class:'hist',text:fmtDate(h.changed_at)+': '+(h.old_status?STATUS[h.old_status].t+' → ':'')+STATUS[h.new_status].t}));});}catch(e){hist.textContent='Не удалось загрузить историю.';}}
+  addNote.onclick=async function(){var t=noteTa.value.trim();if(!t)return;try{await authApi('/rest/v1/lead_notes',{method:'POST',body:{lead_id:l.id,note:t}});noteTa.value='';flash('Комментарий добавлен.');loadNotes();}catch(e){flash('Не удалось добавить комментарий.',true);}};
+  d.appendChild(back);
+  d.appendChild(el('h3',{text:'Заявка №'+l.number,style:'margin-top:14px'}));
+  d.appendChild(stBadge);
+  d.appendChild(el('div',{class:'card',style:'margin-top:12px'},[kv('Имя',l.name),kv('Телефон',l.phone),kv('Почта',l.email),kv('Комментарий',l.comment),kv('Дата отправки',fmtDate(l.created_at))]));
+  d.appendChild(el('div',{class:'actions'},[bOk,bBad,bWait]));
+  d.appendChild(msgBox);
+  d.appendChild(el('h3',{text:'Ответ клиенту',style:'margin-top:16px'}));d.appendChild(reply);d.appendChild(el('div',{class:'actions'},[saveReply]));
+  d.appendChild(el('h3',{text:'Внутренние комментарии',style:'margin-top:16px'}));d.appendChild(noteTa);d.appendChild(el('div',{class:'actions'},[addNote]));d.appendChild(notes);
+  d.appendChild(el('h3',{text:'История статусов',style:'margin-top:16px'}));d.appendChild(hist);
+  loadNotes();loadHist();
+}
+
+drawCats();drawList();upd();
+try{var last=JSON.parse(localStorage.getItem('iris_last')||'null');if(last){$('sNum').value=last.n;$('sCode').value=last.c;}}catch(e){}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
